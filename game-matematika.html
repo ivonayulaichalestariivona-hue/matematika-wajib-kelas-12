@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Matematika Kelas XII</title>
+<style>
+body {
+  font-family: Arial;
+  background: #eaf2ff;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 450px;
+  margin: auto;
+}
+h1 { color: #2457a6; }
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 12px;
+  background: #3478db;
+  color: white;
+  font-size: 17px;
+}
+button:hover { background: #174b91; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🎮 Game Matematika XII</h1>
+<h3>Kuis Matematika</h3>
+<p id="soal">Berapa hasil dari 5²?</p>
+<div id="pilihan"></div>
+<h3 id="skor">Skor: 0</h3>
+<p id="hasil"></p>
+</div>
+
+<script>
+const pertanyaan = [
+{
+soal:"Berapa hasil dari 5²?",
+pilihan:["10","25","15","20"],
+jawaban:"25"
+},
+{
+soal:"Hasil dari 12 × 8 adalah?",
+pilihan:["86","96","88","92"],
+jawaban:"96"
+},
+{
+soal:"Berapakah akar dari 144?",
+pilihan:["10","11","12","14"],
+jawaban:"12"
+},
+{
+soal:"Hasil dari 2³ adalah?",
+pilihan:["6","8","9","12"],
+jawaban:"8"
+},
+{
+soal:"Jika x + 5 = 12, berapa nilai x?",
+pilihan:["5","6","7","8"],
+jawaban:"7"
+}
+];
+
+let nomor = 0;
+let skor = 0;
+
+function tampilkanSoal() {
+ if(nomor >= pertanyaan.length) {
+  document.getElementById("soal").innerHTML =
+  "🎉 Permainan selesai!";
+  document.getElementById("pilihan").innerHTML =
+  "<button onclick='ulang()'>Main Lagi</button>";
+  document.getElementById("hasil").innerHTML =
+  "Skor akhir kamu: " + skor;
+  return;
+ }
+
+ let q = pertanyaan[nomor];
+ document.getElementById("soal").innerHTML = q.soal;
+ document.getElementById("pilihan").innerHTML = "";
+
+ q.pilihan.forEach(p => {
+  let b = document.createElement("button");
+  b.innerText = p;
+  b.onclick = () => jawab(p);
+  document.getElementById("pilihan").appendChild(b);
+ });
+}
+
+function jawab(p) {
+ if(p === pertanyaan[nomor].jawaban) {
+  skor += 20;
+  document.getElementById("hasil").innerHTML = "Benar! 🎉";
+ } else {
+  document.getElementById("hasil").innerHTML = "Belum tepat!";
+ }
+ document.getElementById("skor").innerHTML = "Skor: " + skor;
+ nomor++;
+ setTimeout(tampilkanSoal, 1000);
+}
+
+function ulang() {
+ nomor = 0;
+ skor = 0;
+ document.getElementById("skor").innerHTML = "Skor: 0";
+ document.getElementById("hasil").innerHTML = "";
+ tampilkanSoal();
+}
+
+tampilkanSoal();
+</script>
+
+</body>
+</html>
